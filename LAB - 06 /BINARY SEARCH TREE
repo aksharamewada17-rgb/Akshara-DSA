@@ -1,0 +1,90 @@
+#include <iostream>
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node* left;
+    Node* right;
+};
+
+// Create a new node
+Node* createNode(int value)
+{
+    Node* newNode = new Node();
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+
+    return newNode;
+}
+
+// Insert a node in BST
+Node* insert(Node* root, int value)
+{
+    if (root == NULL)
+        return createNode(value);
+
+    if (value < root->data)
+        root->left = insert(root->left, value);
+
+    else if (value > root->data)
+        root->right = insert(root->right, value);
+
+    return root;
+}
+
+// Inorder traversal
+void inorder(Node* root)
+{
+    if (root != NULL)
+    {
+        inorder(root->left);
+        cout << root->data << " ";
+        inorder(root->right);
+    }
+}
+
+// Search a value
+void search(Node* root, int key)
+{
+    if (root == NULL)
+    {
+        cout << "Element not found";
+        return;
+    }
+
+    if (root->data == key)
+        cout << "Element found";
+    else if (key < root->data)
+        search(root->left, key);
+    else
+        search(root->right, key);
+}
+
+int main()
+{
+    Node* root = NULL;
+    int n, value, key;
+
+    cout << "Enter number of nodes: ";
+    cin >> n;
+
+    cout << "Enter values: ";
+
+    for (int i = 0; i < n; i++)
+    {
+        cin >> value;
+        root = insert(root, value);
+    }
+
+    cout << "Inorder Traversal: ";
+    inorder(root);
+
+    cout << "\nEnter element to search: ";
+    cin >> key;
+
+    search(root, key);
+
+    return 0;
+}
